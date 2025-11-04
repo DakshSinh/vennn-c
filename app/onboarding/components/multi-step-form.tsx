@@ -37,24 +37,16 @@ const STEPS: Record<OnboardingStep, React.ComponentType> = {
 const TOTAL_STEPS = 4;
 
 export function MultiStepForm() {
-  // Optimize: Combine state and actions in single selector to reduce re-renders
-  const { currentStep, relations, tags, interests, photo } = useOnboardingStore(
-    (state) => ({
-      currentStep: state.currentStep,
-      relations: state.relations,
-      tags: state.tags,
-      interests: state.interests,
-      photo: state.photo,
-    })
+  const currentStep = useOnboardingStore((state) => state.currentStep);
+  const relations = useOnboardingStore((state) => state.relations);
+  const tags = useOnboardingStore((state) => state.tags);
+  const interests = useOnboardingStore((state) => state.interests);
+  const photo = useOnboardingStore((state) => state.photo);
+  const markStepComplete = useOnboardingStore(
+    (state) => state.markStepComplete
   );
-
-  const { markStepComplete, nextStep, complete } = useOnboardingStore(
-    (state) => ({
-      markStepComplete: state.markStepComplete,
-      nextStep: state.nextStep,
-      complete: state.complete,
-    })
-  );
+  const nextStep = useOnboardingStore((state) => state.nextStep);
+  const complete = useOnboardingStore((state) => state.complete);
 
   // Derive formData inline to avoid SSR hydration issues
   const formData = useMemo(

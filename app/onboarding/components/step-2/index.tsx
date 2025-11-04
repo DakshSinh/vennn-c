@@ -1,50 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
 import { useOnboardingStore } from "@/lib/onboarding-store";
 import { FormHeader } from "@/components/form/header";
-import { useAppForm } from "@/components/form/hooks";
-import { Step2Schema } from "@/schemas";
-import { SUGGESTED_TAGS } from "@/lib/constants";
+import { TagsForm } from "@/components/form/tags-form";
 
-function TagsFormContent() {
+export function Step2Tags() {
   const tags = useOnboardingStore((state) => state.tags);
   const setTags = useOnboardingStore((state) => state.setTags);
 
-  const form = useAppForm({
-    defaultValues: { tags },
-    validators: {
-      onChange: Step2Schema,
-    },
-  });
-
-  // Sync form changes to store
-  useEffect(() => {
-    const unsubscribe = form.store.subscribe(() => {
-      const currentTags = form.store.state.values.tags;
-      if (currentTags !== tags) {
-        setTags(currentTags);
-      }
-    });
-    return unsubscribe;
-  }, [form.store, tags, setTags]);
-
-  return (
-    <div className="flex-1 min-h-0 flex flex-col">
-      <form.AppField name="tags">
-        {(field) => (
-          <field.FieldTagInput
-            label="Tags"
-            placeholder="Be expressive..."
-            suggestions={SUGGESTED_TAGS}
-          />
-        )}
-      </form.AppField>
-    </div>
-  );
-}
-
-export function Step2Tags() {
   return (
     <div className="flex flex-col flex-1 min-h-0">
       <div className="shrink-0 pb-4">
@@ -54,7 +17,9 @@ export function Step2Tags() {
           emoji="✨"
         />
       </div>
-      <TagsFormContent />
+      <div className="flex-1 min-h-0 flex flex-col">
+        <TagsForm tags={tags} onChange={setTags} />
+      </div>
     </div>
   );
 }
